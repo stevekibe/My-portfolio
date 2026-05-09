@@ -5,6 +5,7 @@ import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import About from '@/components/About';
 import { USER_DATA } from '@/lib/data';
 import { getGithubRepos } from '@/lib/github';
 
@@ -19,7 +20,10 @@ export default async function Home() {
         <Hero data={USER_DATA} />
         <div className="space-y-32 pb-24">
           {/* Pass the dynamic repos here */}
+          <About />
+
           <Projects repos={repos} />
+          
           <Skills />
           <Contact />
           <Footer />
