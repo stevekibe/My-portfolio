@@ -6,27 +6,22 @@ import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { USER_DATA } from '@/lib/data';
+import { getGithubRepos } from '@/lib/github';
 
-export default function Home() {
+export default async function Home() {
+  // Replace 'mwanikikibe' with your actual GitHub username
+  const repos = await getGithubRepos('stevekibe');
+
   return (
-    <div className="bg-white dark:bg-slate-950 min-h-screen selection:bg-blue-100 selection:text-blue-900">
-      {/* 
-          The Navbar is fixed to the top, so it stays outside the main container 
-      */}
+    <div className="bg-white dark:bg-slate-950 min-h-screen">
       <Navbar />
-      
       <main className="max-w-6xl mx-auto px-6">
-        
         <Hero data={USER_DATA} />
-        
-       
         <div className="space-y-32 pb-24">
-          <Projects projects={USER_DATA.projects} />
-          
+          {/* Pass the dynamic repos here */}
+          <Projects repos={repos} />
           <Skills />
-          
           <Contact />
-          
           <Footer />
         </div>
       </main>

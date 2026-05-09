@@ -1,66 +1,62 @@
 "use client";
+
 import React from 'react';
-
 import { motion } from 'framer-motion';
-import { ExternalLink, Layers } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
+import {  ExternalLink, Star, Code } from 'lucide-react';
+import {FaGithub} from 'react-icons/fa';
+import type { GithubRepo } from '@/lib/github';
 
-interface Project {
-  title: string;
-  description: string;
-  tech: string[];
-  link: string;
-  github?: string;
-}
-
-export default function Projects({ projects }: { projects: Project[] }) {
+export default function Projects({ repos }: { repos: GithubRepo[] }) {
   return (
-    <section id="projects" className="py-20">
-      <div className="flex flex-col gap-4 mb-12">
-        <h2 className="text-3xl font-bold tracking-tight">Featured Work</h2>
-        <div className="h-1 w-20 bg-blue-600 rounded-full" />
+    <section id="projects" className="py-24">
+      <div className="mb-16">
+        <h2 className="text-3xl font-bold tracking-tight mb-4">Open Source Works</h2>
+        <div className="h-1.5 w-16 bg-blue-600 rounded-full" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {repos.map((repo, index) => (
           <motion.div
-            key={project.title}
+            key={repo.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="group relative bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm hover:shadow-xl"
+            transition={{ delay: index * 0.1 }}
+            className="group p-8 rounded-[2rem] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all flex flex-col justify-between"
           >
-            <div className="flex justify-between items-start mb-6">
-              <div className="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-sm">
-                <Layers className="text-blue-600 w-6 h-6" />
-              </div>
-              <div className="flex gap-3">
-                {project.github && (
-                  <a href={project.github} className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <div>
+              <div className="flex justify-between items-start mb-6">
+                <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm">
+                  <Code className="text-blue-600 w-5 h-5" />
+                </div>
+                <div className="flex gap-3 text-slate-400">
+                  <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                     <FaGithub size={20} />
                   </a>
-                )}
-                <a href={project.link} className="text-slate-400 hover:text-blue-600 transition-colors">
-                  <ExternalLink size={20} />
-                </a>
+                  {repo.homepage && (
+                    <a href={repo.homepage} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">
+                      <ExternalLink size={20} />
+                    </a>
+                  )}
+                </div>
               </div>
+
+              <h3 className="text-xl font-bold mb-3 capitalize">
+                {repo.name.replace(/-/g, ' ')}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 line-clamp-2">
+                {repo.description || "No description provided."}
+              </p>
             </div>
 
-            <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-6 line-clamp-2">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span 
-                  key={t} 
-                  className="px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-500 border border-slate-100 dark:border-slate-700"
-                >
-                  {t}
-                </span>
-              ))}
+            <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600 px-2 py-1 bg-blue-50 dark:bg-blue-900/30 rounded-md">
+                {repo.language || "TypeScript"}
+              </span>
+              <div className="flex items-center gap-1 text-slate-500 text-xs font-medium">
+                <Star size={14} className="text-amber-500" />
+                {repo.stargazers_count}
+              </div>
             </div>
           </motion.div>
         ))}
