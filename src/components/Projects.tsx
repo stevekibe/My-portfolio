@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Github, 
+   
   ExternalLink, 
   Star, 
   GitFork, 
@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Code2
 } from 'lucide-react';
+
 import type { GithubRepo } from '@/lib/github';
 
 export default function Projects({ repos }: { repos: GithubRepo[] }) {
@@ -133,7 +134,7 @@ export default function Projects({ repos }: { repos: GithubRepo[] }) {
              whileHover={{ x: 5 }}
              className="mt-12 flex justify-center"
           >
-            <a href="https://github.com/mwanikikibe" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors">
+            <a href="https://github.com/stevekibe" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors">
               View all repositories <ChevronRight size={16} className="text-blue-500" />
             </a>
           </motion.div>
