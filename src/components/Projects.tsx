@@ -21,6 +21,10 @@ export default function Projects({ repos }: { repos: GithubRepo[] }) {
 
   return (
     <section id="projects" className="py-24">
+        <div className="mb-16">
+        <h2 className="text-3xl font-bold tracking-tight mb-4">Projects</h2>
+        <div className="h-1.5 w-16 bg-blue-600 rounded-full" />
+        </div>
       <div className="flex flex-col md:flex-row gap-8 items-start">
         
         {/* LEFT SIDEBAR: Repository List */}

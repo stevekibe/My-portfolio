@@ -8,12 +8,20 @@ import {
   MapPin, 
   Briefcase, 
   Code2,
-  Info
+  Info,
+  Calendar,
+  ChevronRight
 } from 'lucide-react';
+
+interface ExperienceDetail {
+  subtitle: string;
+  date: string;
+  points: string[];
+}
 
 interface FactDetail {
   title: string;
-  content: string[];
+  sections: ExperienceDetail[];
 }
 
 interface FactItem {
@@ -37,10 +45,22 @@ export default function About() {
       color: "text-blue-600 bg-blue-600/10",
       details: {
         title: "Academic Background",
-        content: [
-          "Bachelor of Science in Information Technology - Mount Kenya University",
-          "Diploma in ICT - NIBS Technical College",
-          "Focus: Software Engineering & Data Communication"
+        sections: [
+          {
+            subtitle: "Bachelor of Science in Information Technology",
+            date: "2023 – Present",
+            points: ["Mount Kenya University", "Focus: Advanced Software Engineering & Systems"]
+          },
+          {
+            subtitle: "Diploma in Information Communication Technology",
+            date: "2019 – 2022",
+            points: ["NIBS Technical College", "Awarded Credit (KNEC)"]
+          },
+          {
+            subtitle: "Immersive Training in Programming",
+            date: "2018",
+            points: ["Moringa School", "Foundational software development principles"]
+          }
         ]
       }
     },
@@ -52,10 +72,33 @@ export default function About() {
       color: "text-indigo-600 bg-indigo-600/10",
       details: {
         title: "Professional Tenure",
-        content: [
-          "Lead Technician at Parma Technologies (Since May 2025)",
-          "IT Developer Attachment at Metropolitan Hospital (May 2026)",
-          "Specialist in physical security hardware & system integration"
+        sections: [
+          {
+            subtitle: "Metropolitan Hospital | Backend Developer",
+            date: "April 2026 – Present",
+            points: [
+              "Developing core patient and doctor management APIs using Spring Boot and PostgreSQL.",
+              "Implementing database version control using Flyway for seamless migrations.",
+              "Optimizing system performance through advanced JPA entity management."
+            ]
+          },
+          {
+            subtitle: "Parma Technologies | Lead Technician & Founder",
+            date: "May 2025 – Present",
+            points: [
+              "Overseeing configuration and deployment of critical security technology.",
+              "Engineered systems linking biometric authentication with time solutions.",
+              "Ensuring 99.9% operational uptime for client infrastructure."
+            ]
+          },
+          {
+            subtitle: "Kenyatta University | Attaché Trainee",
+            date: "Sept 2022 – Dec 2022",
+            points: [
+              "Managed ICT lab operations for 50+ workstations.",
+              "Facilitated technical support for the student portal system."
+            ]
+          }
         ]
       }
     },
@@ -67,10 +110,16 @@ export default function About() {
       color: "text-emerald-600 bg-emerald-600/10",
       details: {
         title: "Current Base",
-        content: [
-          "Residing in Nairobi, Kenya",
-          "Operating within the Mihango area",
-          "Available for local and remote technical collaborations"
+        sections: [
+          {
+            subtitle: "Nairobi, Kenya",
+            date: "Resident",
+            points: [
+              "Operating within the Mihango area",
+              "Available for local and remote technical collaborations",
+              "Utilizing high-speed Zuku Fiber infrastructure"
+            ]
+          }
         ]
       }
     },
@@ -82,10 +131,16 @@ export default function About() {
       color: "text-amber-600 bg-amber-600/10",
       details: {
         title: "Technical Focus",
-        content: [
-          "Backend: Java (Spring Boot) & Python (Django)",
-          "Infrastructure: PostgreSQL, Flyway, & Safaricom Cloud",
-          "AI: Computer Vision (Plant Doc project)"
+        sections: [
+          {
+            subtitle: "Software & Systems",
+            date: "Core Stack",
+            points: [
+              "Backend: Java (Spring Boot) & Python (Django/Django REST)",
+              "AI: Computer Vision (Plant Doc project using EfficientNet-B3)",
+              "Integration: Biometrics, CCTV, and Dahua/Risco security systems"
+            ]
+          }
         ]
       }
     }
@@ -93,6 +148,10 @@ export default function About() {
 
   return (
     <section id="about" className="py-24">
+        <div className="mb-16">
+            <h2 className="text-3xl font-bold tracking-tight mb-4">About Me</h2>
+        <div className="h-1.5 w-16 bg-blue-600 rounded-full" />
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
         {/* LEFT: Photo Placeholder */}
@@ -132,14 +191,13 @@ export default function About() {
             </p>
           </div>
 
-          {/* Fact Grid with Hover Pop-ups */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
             {facts.map((item) => (
               <div 
                 key={item.id}
                 onMouseEnter={() => setHoveredId(item.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="relative flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-500/30 transition-all cursor-help"
+                className="relative flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-500/30 transition-all cursor-help group"
               >
                 <div className={`p-2 rounded-lg ${item.color}`}>
                   {item.icon}
@@ -152,28 +210,40 @@ export default function About() {
                   <p className="text-sm font-semibold">{item.value}</p>
                 </div>
 
-                {/* The Pop-up Card */}
                 <AnimatePresence>
                   {hoveredId === item.id && (
                     <motion.div
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      className="absolute z-50 bottom-full left-0 mb-4 w-64 p-5 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 pointer-events-none"
+                      className="absolute z-[60] bottom-full left-0 mb-6 w-[320px] md:w-[450px] p-6 bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700 pointer-events-none"
                     >
-                      <h4 className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-3">
+                      <h4 className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-4">
                         {item.details.title}
                       </h4>
-                      <ul className="space-y-2">
-                        {item.details.content.map((point, idx) => (
-                          <li key={idx} className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed flex items-start gap-2">
-                            <span className="mt-1 w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
-                            {point}
-                          </li>
+                      <div className="space-y-6">
+                        {item.details.sections.map((section, idx) => (
+                          <div key={idx} className="space-y-2">
+                            <div className="flex justify-between items-start">
+                              <h5 className="text-[13px] font-bold text-slate-900 dark:text-white leading-tight">
+                                {section.subtitle}
+                              </h5>
+                              <span className="flex items-center gap-1 text-[10px] font-bold text-slate-400 whitespace-nowrap ml-4">
+                                <Calendar size={10} /> {section.date}
+                              </span>
+                            </div>
+                            <ul className="space-y-1.5">
+                              {section.points.map((point, pIdx) => (
+                                <li key={pIdx} className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed flex items-start gap-2">
+                                  <ChevronRight size={10} className="mt-1 text-blue-500 shrink-0" />
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         ))}
-                      </ul>
-                      {/* Triangle Pointer */}
-                      <div className="absolute top-full left-6 -translate-y-px w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[8px] border-t-white dark:border-t-slate-800" />
+                      </div>
+                      <div className="absolute top-full left-6 -translate-y-px w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[10px] border-t-white dark:border-t-slate-800" />
                     </motion.div>
                   )}
                 </AnimatePresence>
