@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Layers } from 'lucide-react';
+import { ExternalLink, Layers } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 
 interface Project {
   title: string;
@@ -35,7 +36,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
               <div className="flex gap-3">
                 {project.github && (
                   <a href={project.github} className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                    <Github size={20} />
+                    <FaGithub size={20} />
                   </a>
                 )}
                 <a href={project.link} className="text-slate-400 hover:text-blue-600 transition-colors">
