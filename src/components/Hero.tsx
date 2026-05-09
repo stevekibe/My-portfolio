@@ -2,23 +2,30 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, FileText,  } from 'lucide-react';
-import {FaGithub} from 'react-icons/fa';
+import { ArrowRight, FileText, } from 'lucide-react';
 
-export default function Hero({ data }: { data: any }) {
+
+interface HeroData {
+  name: string;
+  role: string;
+  description: string;
+  tagline?: string; // Optional property
+}
+
+interface HeroProps {
+  data: HeroData;
+}
+
+
+export default function Hero({ data }: HeroProps) {
   return (
     <section className="relative pt-44 pb-24 overflow-hidden">
-      {/* 
-          Background Decoration: 
-          A subtle gradient glow to give the page depth.
-      */}
+      {/* Background Glows */}
       <div className="absolute top-0 right-0 -z-10 w-full h-full">
         <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[10%] left-[-5%] w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[100px]" />
       </div>
 
       <div className="max-w-4xl">
-        {/* Animated Badge */}
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -31,7 +38,6 @@ export default function Hero({ data }: { data: any }) {
           Open for Internships & Projects
         </motion.div>
 
-        {/* Main Headline */}
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -44,7 +50,6 @@ export default function Hero({ data }: { data: any }) {
           </span>
         </motion.h1>
 
-        {/* Description */}
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -54,40 +59,21 @@ export default function Hero({ data }: { data: any }) {
           Hi, I&apos;m <span className="text-slate-900 dark:text-white font-semibold">{data.name}</span>. {data.description}
         </motion.p>
 
-        {/* Action Buttons */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="flex flex-wrap gap-4"
         >
-          <a 
-            href="#projects" 
-            className="group px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-slate-200 dark:shadow-none"
-          >
+          <a href="#projects" className="group px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all">
             View Projects
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
           
-          <a 
-            href="/resume.pdf" 
-            target="_blank"
-            className="px-8 py-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-2xl font-bold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"
-          >
+          <a href="/resume.pdf" className="px-8 py-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-2xl font-bold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
             <FileText size={18} />
             Resume
           </a>
-
-          <div className="flex items-center ml-2">
-            <a 
-              href="https://github.com/mwanikikibe" 
-              className="p-4 text-slate-400 hover:text-blue-600 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaGithub size={24} />
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>
